@@ -52,13 +52,14 @@ var SHOT = 1500; // ms a frame stays up. Keep it above 400 so the stage never fl
   }
   function run(on){
     playing=on; deck.classList.toggle('run',on); deck.classList.toggle('held',!on);
-    pause.textContent = on?'Pause':'Cut'; pause.setAttribute('aria-label', on?'Pause the showreel':'Start the showreel');
     clearTimeout(timer);
     if(on){ move(x(shots[i]),0); void head.offsetWidth; move(x(shots[(i+1)%shots.length]),SHOT); timer=setTimeout(tick,SHOT); } else move(x(shots[i]),0);
   }
-  image(shots[0]); pause.hidden=false;
+  function label(){ pause.textContent = wanted?'Pause':'Resume'; }
+  image(shots[0]);
   var still=matchMedia('(prefers-reduced-motion:reduce)').matches, wanted=!still;
-  pause.onclick=function(){ wanted=!playing; run(wanted); };
+  label(); pause.hidden=false;
+  pause.onclick=function(){ wanted=!wanted; label(); run(wanted); };
   if(document.readyState==='complete') run(wanted); else addEventListener('load',function(){run(wanted)});
   addEventListener('resize',function(){ if(!playing) move(x(shots[i]),0); });
   new IntersectionObserver(function(e){ if(wanted) run(e[0].isIntersecting && !document.hidden); }).observe(stage);

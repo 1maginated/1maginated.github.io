@@ -1,0 +1,19 @@
+@import url(jp.css);
+@font-face{font-family:league;src:url(f/league.woff2)}
+@font-face{font-family:bod;src:url(f/bodoni-normal.woff2)}
+@font-face{font-family:bod;font-style:italic;src:url(f/bodoni-italic.woff2)}
+@font-face{font-family:krona;src:url(f/krona.woff2)}
+@font-face{font-family:pin;src:url(f/pinyon.woff2)}
+@font-face{font-family:pf;font-style:italic;src:url(f/playfair-i.woff2)}
+@font-face{font-family:inst;src:url(f/inst400.woff2)}
+@font-face{font-family:inst;font-weight:600;src:url(f/inst600.woff2)}
+@font-face{font-family:arch;font-weight:100 900;font-stretch:62% 125%;src:url(f/archivo.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#000;overflow:hidden}
+.s{position:relative;width:1920px;height:992px;overflow:hidden;font:16px/1.4 inst;color:#fff}
+.s>*{position:absolute}
+.full{inset:0;width:100%;height:100%}
+.grain{inset:0;background:url(i/grain.png);background-size:300px;pointer-events:none}
+.btn{display:inline-flex;align-items:center;gap:14px;height:58px;padding:0 30px;font:600 18px inst;border-radius:29px;white-space:nowrap}
+.hot{background:#f0061f;color:#fff;box-shadow:0 0 14px #ff1f3c,0 0 46px #ff0022a6,0 0 110px #ff002266}
+svg{overflow:visible}

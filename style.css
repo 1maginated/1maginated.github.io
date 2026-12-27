@@ -1,7 +1,8 @@
 /* One typeface. Every edit title is stretched to the full width of the page with the font's width axis:
    --w is the width setting, --e is how many ems wide the words come out at that setting. */
 @font-face{font-family:Anybody;src:url(assets/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
-:root{--red:#e5001f;--pad:clamp(16px,2.3vw,36px);--full:calc(100vw - var(--bar,0px) - 2*var(--pad))}
+:root{--red:#e5001f;--glow:0 0 2px #ff5a6b,0 0 14px rgba(255,20,50,.75),0 0 38px rgba(229,0,31,.5); /* red is the only thing on the site that glows */
+  --pad:clamp(16px,2.3vw,36px);--full:calc(100vw - var(--bar,0px) - 2*var(--pad))}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:#fff;color:#000;font:400 1.0625rem/1.5 Anybody,"Arial",sans-serif;font-stretch:94%;overflow-x:clip}
@@ -12,10 +13,10 @@ h1,h2{font-weight:900;letter-spacing:0;white-space:nowrap}
 .skip{position:absolute;left:-999px;z-index:9;background:#fff;color:#000;padding:12px 16px}
 .skip:focus{left:8px;top:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:0;font:700 1rem/1.1 Anybody,sans-serif;font-stretch:94%;text-decoration:none;cursor:pointer;color:inherit;background:none}
-.red{background:var(--red);color:#fff}
+.red{background:var(--red);color:#fff;box-shadow:var(--glow);transition:box-shadow .2s}
 .white{background:#fff;color:#000}
 .line{box-shadow:inset 0 0 0 1px currentColor}
-@media(hover:hover){.red:hover{background:#fff;color:#000}.white:hover{background:var(--red);color:#fff}.line:hover{background:#fff;color:#000}}
+@media(hover:hover){.red:hover{box-shadow:0 0 3px #ff8a96,0 0 24px rgba(255,20,50,.95),0 0 70px rgba(229,0,31,.75)}.white:hover{background:var(--red);color:#fff;box-shadow:var(--glow)}.line:hover{background:#fff;color:#000}}
 
 /* top bar */
 .top{height:60px;padding:0 var(--pad);display:flex;align-items:center;gap:28px;background:#000;color:#fff}
@@ -37,7 +38,7 @@ h1,h2{font-weight:900;letter-spacing:0;white-space:nowrap}
 .strip button{flex:var(--s,1) 1 0;min-width:0;display:flex;border:0;padding:0;background:#000;cursor:pointer;overflow:hidden}
 .strip button img{flex:1 1 0;min-width:0}
 .strip button:focus-visible{outline-offset:-3px}
-.playhead{position:absolute;top:0;left:0;width:3px;margin-left:-1px;height:calc(100% - 84px);background:var(--red);pointer-events:none;will-change:transform;display:none}
+.playhead{position:absolute;top:0;left:0;width:3px;margin-left:-1px;height:calc(100% - 84px);background:#ff1f3c;box-shadow:var(--glow);z-index:2;pointer-events:none;will-change:transform;display:none}
 .run .playhead,.held .playhead{display:block}
 .deckinfo{height:84px;padding:0 var(--pad);display:flex;align-items:center;gap:24px}
 .deckinfo p{margin-left:auto}
@@ -58,7 +59,7 @@ h1,h2{font-weight:900;letter-spacing:0;white-space:nowrap}
 .frames img{min-height:0;min-width:0}
 .frames:focus-visible{outline-offset:-6px;outline-width:5px}
 .cue{position:absolute;left:var(--pad);bottom:var(--pad);display:flex;align-items:center;min-height:52px;padding:0 22px;background:#fff;font-weight:700}
-@media(hover:hover){.frames:hover .cue{background:var(--red);color:#fff}}
+@media(hover:hover){.frames:hover .cue{background:var(--red);color:#fff;box-shadow:var(--glow)}}
 .f-love{grid-template:1fr 1fr/2fr 1fr;aspect-ratio:2.72}
 .f-love img:first-child{grid-row:span 2}
 .f-castle{grid-template-columns:repeat(3,1fr);aspect-ratio:3.05}
@@ -88,7 +89,7 @@ details p{max-width:68ch}
 /* hire */
 .hire{position:relative;background:#000;color:#fff;display:grid;grid-template-columns:1fr 1fr;--col:calc(var(--full)/2 - var(--pad))}
 .hire>div{padding:clamp(56px,7vw,110px) var(--pad) clamp(40px,5vw,72px);display:flex;flex-direction:column;align-items:flex-start}
-.hire>div+div{border-left:3px solid var(--red)}
+.hire>div+div{border-left:3px solid #ff1f3c;box-shadow:-1px 0 14px -2px rgba(255,20,50,.6)}
 .hire h2{font-stretch:calc(var(--w)*1%);font-size:calc(var(--col)/4.2);line-height:.9}
 .hire p{max-width:46ch;margin:1.6em 0 2em}
 .hire .btn{margin-top:auto;min-height:56px;padding:0 26px}

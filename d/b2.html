@@ -6,13 +6,13 @@
 h2{font:400 300px/.8 league;letter-spacing:-3px;transform:scaleY(1.12);transform-origin:0 0;background:linear-gradient(#ff1b35,#a80016);-webkit-background-clip:text;color:transparent}
 </style><div class=s><img class=full src=i/bloom-work.png>
 <div id=fan></div>
-<h2 style="left:590px;top:560px;width:900px;padding:20px 0 30px">SIX EDITS</h2>
-<p style="left:806px;top:520px;font:italic 104px/1 bod;letter-spacing:-3px">start with</p>
-<p style="left:596px;top:886px;width:330px;color:#ffffffc0">Press any frame to play it right here. The newest one opens the page.</p>
-<span class="btn hot" style="left:1050px;top:880px">Play i love you</span>
+<h2 style="left:560px;top:590px;width:800px;text-align:center;padding:20px 0 40px;font-size:340px">EDITS</h2>
+<p style="left:636px;top:640px;font:italic 190px/1 bod;letter-spacing:-6px">Six</p>
+<p style="left:760px;top:898px;width:190px;color:#ffffffc0">Press any frame and it plays right here.</p>
+<span class="btn hot" style="left:980px;top:894px">Play i love you</span>
 <img class=full src=i/scratch.png style="opacity:.7;transform:scaleX(-1)"><div class=grain style="opacity:.28"></div></div>
 <script>
-const L=[['uwi-1','UWI St. Augustine','not anime, my campus',-54,300,400,0,'50% 50%'],['person-3','New Person, Same Old Mistakes','the one with a story',-34.5,310,430,'0','53% 50%'],['takeover-1','Takeover','the hype one',-12.5,390,390,'50%','58% 50%'],['love-2','i love you','my newest edit',11,380,440,'190px','47% 50%'],['castle-2','Infinity Castle','7.3M views',33.5,380,380,'0','50% 50%'],['dollhouse-3','Dollhouse','the most technical one',54,300,400,'150px','50% 50%']];
-const R=1010,cx=960,cy=1290,f=document.getElementById('fan');
+const L=[['uwi-1','UWI St. Augustine','not anime, my campus',-47,270,360,0,'50% 50%'],['person-3','New Person, Same Old Mistakes','the one with a story',-29.5,300,410,'0','53% 50%'],['takeover-1','Takeover','the hype one',-10.3,370,370,'50%','58% 50%'],['love-2','i love you','my newest edit',10.3,360,420,'190px','47% 50%'],['castle-2','Infinity Castle','7.3M views',29.5,340,360,'0','50% 50%'],['dollhouse-3','Dollhouse','the most technical one',47,270,360,'135px','50% 50%']];
+const R=1060,cx=960,cy=1310,f=document.getElementById('fan');
 f.innerHTML=L.map(([i,t,s,a,w,h,r,p],k)=>{const q=a*Math.PI/180,x=cx+R*Math.sin(q),y=cy-R*Math.cos(q);return `<div style="position:absolute;left:${x-w/2}px;top:${y-h/2}px;width:${w}px;transform:rotate(${a*.62}deg);z-index:${[1,2,4,5,3,1][k]}"><div class=c style="height:${h}px;border-radius:${r}"><img src="i/${i}.webp" style="object-position:${p}"></div><p class=cap style="text-align:center;margin-top:14px">${t}<br><span style="font:15px inst;color:#ffffffb0">${s}</span></p></div>`}).join('')
 </script>

@@ -1,14 +1,25 @@
 <!doctype html><meta charset=utf-8><link rel=stylesheet href=base.css><style>
 .s{background:url(i/paper.jpg);color:#0a0a0a}
 .x{font-family:arch;font-weight:900;font-stretch:62%}
+.strip{background:#0b0b0b;display:flex;gap:14px;padding:34px 14px;box-shadow:0 14px 34px #0005;height:252px}
+.strip:before,.strip:after{content:"";position:absolute;left:0;right:0;height:15px;background:repeating-linear-gradient(90deg,transparent 0 11px,#eceae6 11px 25px,transparent 25px 32px)}
+.strip:before{top:10px}.strip:after{bottom:10px}
+.strip img{height:184px;width:270px;object-fit:cover}
+.hand{font:46px/.95 hand;color:#e80018}
 </style><div class=s>
-<img src=i/spray.png style="left:-90px;top:-96px;width:2100px">
-<p class=x style="left:40px;top:28px;font-size:120px;line-height:.8;letter-spacing:-5px">menu</p>
-<div style="left:470px;top:330px;width:900px;height:485px"><img src=i/takeover-1.webp style="width:100%"></div>
-<img src=i/c-love-2.webp style="left:1130px;top:392px;width:720px">
-<p style="left:50px;top:420px;font:250px/.8 pin;color:#0a0a0a">Anime</p>
-<p class=x style="left:44px;top:590px;font-size:400px;line-height:.8;letter-spacing:-18px">EDITS</p>
-<img src=i/x1.png style="left:1236px;top:246px;width:250px"><img src=i/x2.png style="left:380px;top:770px;width:170px">
-<svg style="left:0;top:0" width=1920 height=992 fill=none stroke="#0a0a0a" stroke-width=2.4><path d="M300 992C420 860 560 700 720 760C860 820 700 900 690 820C690 700 1000 640 1190 560C1420 460 1600 300 1560 210C1530 160 1470 230 1540 270C1660 330 1800 200 1920 120"/></svg>
-<div style="left:44px;top:930px;display:flex;gap:18px"><span class="btn hot" style="border-radius:0">Get a quote</span></div>
+<div id=st style="left:0;top:0"></div>
+<img src=i/spray.png style="left:-40px;top:246px;width:2000px;mix-blend-mode:multiply">
+<img src=i/c-love-2.webp style="left:1010px;top:300px;width:830px">
+<p style="left:64px;top:560px;font:330px/.8 pin">Anime</p>
+<p class=x style="left:476px;top:716px;font-size:300px;line-height:.8;letter-spacing:-13px">EDITS</p>
+<img src=i/p-line.png style="left:470px;top:938px;width:640px">
+<img src=i/p-circle.png style="left:586px;top:-28px;width:400px"><img src=i/p-tick.png style="left:930px;top:20px;width:120px">
+<img src=i/p-cross.png style="left:40px;top:40px;width:270px;opacity:.95">
+<p class=hand style="left:1090px;top:262px;transform:rotate(-5deg)"></p>
+<div style="left:64px;top:884px;display:flex"><span class="btn hot" style="border-radius:0">Get a quote</span></div>
+<p style="left:64px;top:800px;width:340px;font-size:17px">Cut for brands, creators and anyone with a song stuck in their head.</p>
 <div class=grain style="opacity:.16"></div></div>
+<script>
+const F=(a,x,y,r)=>`<div class=strip style="position:absolute;left:${x}px;top:${y}px;transform:rotate(${r}deg)">${a.map(i=>`<img src=i/${i}.webp>`).join('')}</div>`;
+st.innerHTML=F(['uwi-2','love-3','takeover-1','person-2','castle-2','dollhouse-1','person-3'],-20,24,-1.6)+F(['castle-1','dollhouse-3','love-1','takeover-2','castle-3','person-1','takeover-3'],-70,292,1.1);
+</script>

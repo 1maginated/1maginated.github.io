@@ -16,16 +16,16 @@
 <p class=h style="left:344px;top:282px;width:170px">Anime edits, cut to the song and built frame by frame.</p>
 <div style="left:148px;top:842px;width:1772px;height:150px;background:#0b0b0c"></div>
 <div style="left:420px;top:640px;width:560px;height:92px;background:#f0061f;box-shadow:0 0 18px #ff1f3c99,0 0 90px #ff002270"></div>
-<img src=i/c-person-3.webp style="left:604px;top:112px;height:880px">
+<div class=grain style="opacity:.1"></div><img src=i/c-person-3.webp style="left:604px;top:112px;height:880px">
 <p style="left:446px;top:648px;font:400 66px/1.15 krona;color:#fff;letter-spacing:-3px">05</p>
 <div style="left:1296px;top:300px;width:560px">
-<div class=row>views, TikTok and YouTube<b>16.9M</b></div><div class=row>on one edit<b>7.3M</b></div><div class=row>followers on TikTok<b>19K</b></div><div class=row style="border-bottom:1px solid">of an edit watched, on average<b>84%</b></div>
+<div class=row>views, TikTok and YouTube<b>16.9M</b></div><div class=row>on one edit<b>7.3M</b></div><div class=row>followers on TikTok<b>19K</b></div><div class=row style="border-bottom:1px solid">of an edit watched, on average, on YouTube<b>84%</b></div>
 <p class=h style="margin-top:22px;width:420px;font-size:17px">Open for brand work and commissions. Send the track, the footage or series, and the date you need it.</p></div>
 <div style="left:1296px;top:700px;display:flex;gap:18px"><span class="btn hot" style="border-radius:0">Get a quote</span><span class=btn style="border:1px solid;border-radius:0">Open the files</span></div>
 <p style="left:1296px;top:872px;font:400 40px/1.1 krona;color:#fff;letter-spacing:-2px">Six edits on file</p><p class=h style="left:1296px;top:926px;color:#ffffffb0">Scroll for 01 to 06</p>
 <p class=h style="left:196px;top:872px;color:#fff;width:330px"><b class=t>New Person, Same Old Mistakes</b><br>Tokyo Ghoul. The one with a story.</p>
 <p class="v" style="left:1836px;top:860px;font:800 24px/1 shippori;color:#fff">依頼受付中</p>
-<p style="left:1072px;top:248px;font:600 16px inst">Ken Kaneki</p><div class=grain style="opacity:.1"></div></div>
+<p style="left:1072px;top:248px;font:600 16px inst">Ken Kaneki</p></div>
 <script>
 const S=(x,y,r,c='#0b0b0c')=>`<g transform="translate(${x} ${y})" stroke="${c}"><path d="M${-r} 0H${r}M0 ${-r}V${r}" stroke-width=1 /><path d="M0-${r*.3}C1-2 2-1 ${r*.3} 0C2 1 1 2 0 ${r*.3}C-1 2-2 1-${r*.3} 0C-2-1-1-2 0-${r*.3}Z" fill="${c}" stroke=none /></g>`;
 let o='';for(let r=0;r<2;r++)for(let c=0;c<5;c++)o+=S(1640+c*54,86+r*62,15);
@@ -34,5 +34,5 @@ o+=S(560,420,74,'#f0061f')+S(520,560,22)+S(1168,330,24)+S(1190,800,40,'#f0061f')
 const call=(x,y,x2,y2,x3)=>`<path d="M${x} ${y}L${x2} ${y2}H${x3}" stroke-width=1.4 /><rect x="${x-6}" y="${y-6}" width=12 height=12 fill="#f5f5f3" stroke-width=1.4 /><rect x="${x-2}" y="${y-2}" width=4 height=4 fill="#f0061f" stroke=none />`;
 o+=`<circle cx=886 cy=330 r=316 stroke-width=1 /><circle cx=886 cy=330 r=300 stroke-width=1 stroke-dasharray="2 10"/>`;
 g.innerHTML=o;
-const t=document.createElementNS('http://www.w3.org/2000/svg','svg');t.setAttribute('width',1920);t.setAttribute('height',992);t.style='left:0;top:0;fill:none;stroke:#0b0b0c';t.innerHTML=call(1000,300,1060,240,1210);document.querySelector('.s').insertBefore(t,document.querySelector('.grain'));
+const t=document.createElementNS('http://www.w3.org/2000/svg','svg');t.setAttribute('width',1920);t.setAttribute('height',992);t.style='left:0;top:0;fill:none;stroke:#0b0b0c';t.innerHTML=call(1000,300,1060,240,1210);document.querySelector('.s').append(t);
 </script>

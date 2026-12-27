@@ -12,7 +12,7 @@ var clips = {
   person: {title:'New Person, Same Old Mistakes', site:'YouTube', url:'https://www.youtube.com/watch?v=hMTKzpqhaSQ', embed:'https://www.youtube-nocookie.com/embed/hMTKzpqhaSQ?autoplay=1&rel=0',
     frames:[['person-1',2,'white','50% 60%'],['person-2',10,'white','50% 20%'],['person-3',29,'white','50% 25%']]},
   uwi: {title:'UWI St. Augustine', site:'Instagram', url:'https://www.instagram.com/reel/DeQnE0EOJdz/', embed:'https://www.instagram.com/reel/DeQnE0EOJdz/embed/', reel:true,
-    frames:[['uwi-1',8,'black','50% 40%']]}
+    frames:[['uwi-2',3,'white','50% 60%'],['uwi-1',10,'white','50% 45%']]}
 };
 var SHOT = 1500; // ms a frame stays up. Keep it above 400 so the stage never flashes.
 

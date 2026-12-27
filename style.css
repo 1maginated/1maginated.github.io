@@ -66,8 +66,7 @@ h1,h2{font-weight:900;letter-spacing:0;white-space:nowrap}
 .f-takeover img:nth-child(3){object-position:64%}
 .f-doll{aspect-ratio:2.58}
 .f-person{grid-template-columns:1fr 1fr;aspect-ratio:2.7}
-.f-uwi{aspect-ratio:2.5}
-.f-uwi img{object-position:50% 32%}
+.f-uwi{grid-template-columns:1fr 1fr;aspect-ratio:2.6}
 
 /* numbers */
 .numbers{padding:clamp(72px,11vw,170px) var(--pad) clamp(64px,8vw,120px)}
@@ -106,6 +105,7 @@ footer{background:#000;color:#fff;padding:clamp(56px,8vw,120px) var(--pad) 40px}
 .foot .btn{margin-left:auto;flex:none}
 
 /* player */
+html:has(dialog[open]){overflow:hidden}
 dialog{border:0;background:#000;color:#fff;width:100vw;height:100dvh;max-width:none;max-height:none;padding:0}
 dialog[open]{display:flex;flex-direction:column}
 .cbar{display:flex;align-items:center;gap:24px;padding:12px var(--pad);min-height:68px}

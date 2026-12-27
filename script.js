@@ -1,8 +1,8 @@
 // Each clip: where it plays, and the frames the stage cuts through.
-// Frame = [file, second in the edit, wordmark colour, focus point on the picture]
+// Frame = [file, second in the edit, wordmark colour, focus point on the picture, wordmark colour on phones if it differs]
 var clips = {
   love: {title:'i love you', site:'YouTube', url:'https://www.youtube.com/watch?v=7vM4l4gIO0U', embed:'https://www.youtube-nocookie.com/embed/7vM4l4gIO0U?autoplay=1&rel=0',
-    frames:[['love-1',6,'black','50% 40%'],['love-2',11,'black','50% 30%'],['love-3',17,'white','50% 30%']]},
+    frames:[['love-1',6,'black','50% 40%','white'],['love-2',11,'black','50% 30%'],['love-3',17,'white','50% 30%']]},
   castle: {title:'Infinity Castle', site:'TikTok', url:'https://www.tiktok.com/@1maginated._/video/7562808947216846091', embed:'https://www.tiktok.com/player/v1/7562808947216846091?autoplay=1&rel=0&description=0', square:true,
     frames:[['castle-1',2,'white','50% 70%'],['castle-2',16,'white','50% 62%'],['castle-3',20,'white','50% 38%'],['castle-4',24,'white','50% 25%']]},
   takeover: {title:'Takeover', site:'YouTube', url:'https://www.youtube.com/watch?v=4kyul8QiRbA', embed:'https://www.youtube-nocookie.com/embed/4kyul8QiRbA?autoplay=1&rel=0',
@@ -19,12 +19,12 @@ var SHOT = 1500; // ms a frame stays up. Keep it above 400 so the stage never fl
 (function(){
   var $ = function(s){return document.querySelector(s)};
   var deck=$('.deck'), stage=$('.stage'), strip=$('.strip'), head=$('.playhead'), playnow=$('#playnow'), now=$('#nowtitle'), pause=$('#pause');
+  var small = matchMedia('(max-width:760px)').matches;
   var btns=[].slice.call(strip.children), shots=[], i=0, timer, playing=false, hovering=false;
 
   btns.forEach(function(b){ b.style.setProperty('--s', b.dataset.s);
-    clips[b.dataset.clip].frames.forEach(function(f){ shots.push({clip:b.dataset.clip, btn:b, src:f[0], at:f[1]/b.dataset.s, ink:f[2], pos:f[3]}); });
+    clips[b.dataset.clip].frames.forEach(function(f){ shots.push({clip:b.dataset.clip, btn:b, src:f[0], at:f[1]/b.dataset.s, ink:small&&f[4]||f[2], pos:f[3]}); });
   });
-  var small = matchMedia('(max-width:760px)').matches;
   function image(s){
     if(!s.img){
       s.img = s===shots[0] ? stage.querySelector('img') : new Image();
@@ -56,7 +56,7 @@ var SHOT = 1500; // ms a frame stays up. Keep it above 400 so the stage never fl
     if(on){ move(x(shots[i]),0); void head.offsetWidth; move(x(shots[(i+1)%shots.length]),SHOT); timer=setTimeout(tick,SHOT); } else move(x(shots[i]),0);
   }
   function label(){ pause.textContent = wanted?'Pause':'Resume'; }
-  image(shots[0]);
+  image(shots[0]); stage.dataset.ink=shots[0].ink; stage.classList.add('js');
   var still=matchMedia('(prefers-reduced-motion:reduce)').matches, wanted=!still;
   label(); pause.hidden=false;
   pause.onclick=function(){ wanted=!wanted; label(); run(wanted); };

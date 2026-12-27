@@ -42,6 +42,8 @@ h1,h2{font-weight:900;letter-spacing:0;white-space:nowrap}
 .run .playhead,.held .playhead{display:block}
 .deckinfo{height:84px;padding:0 var(--pad);display:flex;align-items:center;gap:24px}
 .deckinfo p{margin-left:auto}
+.deckinfo p a{text-decoration:none}
+.deckinfo p a:hover{text-decoration:underline}
 .play::before,.cue::before{content:"";border-left:.8em solid;border-block:.5em solid transparent;margin-right:.7em}
 .play span{margin-left:.35em}
 
@@ -118,6 +120,8 @@ dialog[open]{display:flex;flex-direction:column}
   .top{gap:12px}
   .top nav{display:none}
   .stage{height:calc(100svh - 60px - 56px - 208px);min-height:300px}
+  .stage[data-ink=black]:not(.js) h1{color:#fff}
+  .stage.js[data-ink=black] h1{color:#000}
   .stage h1{font-stretch:50%;font-size:calc(100vw/3.72)}
   .strip{height:56px}
   .strip button img:nth-child(n+2){display:none}

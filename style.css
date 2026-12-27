@@ -148,7 +148,8 @@ dialog[open]{display:flex;flex-direction:column}
   .foot ul{flex-direction:column}
   .foot img{width:112px;height:112px}
   .foot .btn{margin:0;width:100%}
-  .cbar{flex-wrap:wrap;gap:4px 16px}
+  .cbar{gap:16px}
+  .screen.square iframe{aspect-ratio:4/5}
 }
 /* titles stretch out to the full width as they come into view */
 @supports(animation-timeline:view()){

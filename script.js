@@ -3,7 +3,7 @@
 var clips = {
   love: {title:'i love you', site:'YouTube', url:'https://www.youtube.com/watch?v=7vM4l4gIO0U', embed:'https://www.youtube-nocookie.com/embed/7vM4l4gIO0U?autoplay=1&rel=0',
     frames:[['love-1',6,'black','50% 40%'],['love-2',11,'black','50% 30%'],['love-3',17,'white','50% 30%']]},
-  castle: {title:'Infinity Castle', site:'TikTok', url:'https://www.tiktok.com/@1maginated._/video/7562808947216846091', embed:'https://www.tiktok.com/player/v1/7562808947216846091?autoplay=1&rel=0&description=0',
+  castle: {title:'Infinity Castle', site:'TikTok', url:'https://www.tiktok.com/@1maginated._/video/7562808947216846091', embed:'https://www.tiktok.com/player/v1/7562808947216846091?autoplay=1&rel=0&description=0', square:true,
     frames:[['castle-1',2,'white','50% 70%'],['castle-2',16,'white','50% 62%'],['castle-3',20,'white','50% 38%'],['castle-4',24,'white','50% 25%']]},
   takeover: {title:'Takeover', site:'YouTube', url:'https://www.youtube.com/watch?v=4kyul8QiRbA', embed:'https://www.youtube-nocookie.com/embed/4kyul8QiRbA?autoplay=1&rel=0',
     frames:[['takeover-1',5,'black','50% 35%'],['takeover-2',10,'white','50% 50%'],['takeover-3',15,'white','50% 40%']]},
@@ -83,7 +83,7 @@ var SHOT = 1500; // ms a frame stays up. Keep it above 400 so the stage never fl
   function open(id){
     var c=clips[id], f=document.createElement('iframe');
     f.src=c.embed; f.title=c.title; f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen=true; f.referrerPolicy='strict-origin-when-cross-origin';
-    screen.className='screen'+(c.reel?' reel':''); screen.replaceChildren(f);
+    screen.className='screen'+(c.reel?' reel':'')+(c.square?' square':''); screen.replaceChildren(f);
     $('#ctitle').textContent=c.title; $('#cout').href=c.url; $('#cout').textContent='Open on '+c.site;
     run(false); dlg.showModal();
   }

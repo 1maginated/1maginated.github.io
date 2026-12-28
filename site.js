@@ -78,6 +78,39 @@ var strip=(function(){
     im.src='assets/f/'+e.f+'-'+(n+1)+(small?'-s':'')+'.webp';
   }); });
 
+  /* clips: three to five silent seconds of each edit, which play on the card in front. The stills are always there first,
+     so a clip that can't load, or shouldn't, is simply never seen. Nothing here loads before the page has settled. */
+  var clip=[], ready=false, net=navigator.connection||{}, lean=net.saveData||/2g|3g/.test(net.effectiveType||''), FADE=420;
+  function settled(){ setTimeout(function(){ready=true},900); }
+  if(document.readyState==='complete') settled(); else addEventListener('load',settled);
+  function load(i){
+    if(clip[i]) return clip[i];
+    var v=document.createElement('video'), c=clip[i]={v:v,big:null,half:null,fresh:false,from:0,out:0,off:false};
+    v.muted=v.defaultMuted=v.playsInline=v.loop=true; v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.preload='auto';
+    v.onerror=function(){c.off=true};
+    v.src='assets/c/'+EDITS[i].f+(small?'-s':'')+'.mp4';
+    if(v.requestVideoFrameCallback){ var next=function(){c.fresh=true;v.requestVideoFrameCallback(next)}; v.requestVideoFrameCallback(next); }
+    else v.ontimeupdate=function(){c.every=true};
+    return c;
+  }
+  function play(c){ if(c.off||c.asked||!c.v.paused) return; c.asked=true; var q=c.v.play(), ok=function(){c.asked=false}; if(q) q.then(ok,function(e){ c.asked=false; if(e.name!=='AbortError') c.off=true; }); else ok(); }
+  function roll(t){ // play the front card, rest the others, and copy the newest picture onto the card
+    var may=ready&&!lean&&!still.matches&&!box&&!document.hidden, to=mod(glide?glide.b:Math.round(pos),N), at=mod(Math.round(pos),N), i, c;
+    if(may){ c=load(to); play(c); if(clip[at]) play(clip[at]);
+      if(!glide&&c.big&&progress()<.15) load(mod(to+1,N)); }   // the home page turns by itself: have the next one waiting
+    for(i=0;i<N;i++){ c=clip[i]; if(!c) continue;
+      var on=may&&(i===to||i===at); if(!on&&!c.v.paused) c.v.pause();
+      if(on){ c.out=0; if(c.v.paused||c.v.readyState<2||!(c.fresh||c.every)) continue; c.fresh=false;
+        if(!c.big){ c.big=sheet(TW,TH); c.half=sheet(TW/2,TH/2); c.from=t; } }
+      else { if(!c.big) continue; if(!c.out) c.out=t;
+        if(t-c.out>FADE){ c.big=c.half=null; c.v.currentTime=0; dirty=true; continue; } }   // back to the still, ready to start over
+      var x=c.big.getContext('2d'), k=Math.min(1,(t-c.from)/FADE)*(c.out?1-(t-c.out)/FADE:1);
+      x.globalAlpha=1; x.drawImage(c.v,0,0,TW,TH); if(k<1){ x.globalAlpha=1-k; x.drawImage(tex[i][0][0],0,0,TW,TH); }
+      c.half.getContext('2d').drawImage(c.big,0,0,TW/2,TH/2); dirty=true;
+    }
+  }
+  function front(i){ var c=clip[i]; return c&&c.big&&!c.off&&!lean&&!still.matches?[c.big,c.half]:tex[i][0]; }
+
   /* geometry. A card is 1 high and 16/9 wide. On the home page the strip winds down a spiral;
      on the edits page the card in front is flat and the others bend towards you. */
   var CW=16/9, STEP=CW+.045, R=2.3, DROP=.235, LEN=Math.hypot(R,DROP), FRONT=10;
@@ -138,7 +171,7 @@ z=Math.max(z,.3); out[0]=(x/z+1)/2*W; out[1]=(1-y/z)/2*H; out[2]=z; out[3]=f; re
     g.beginPath(); for(k=run.a;k<=run.b;k++) at(S[k]); for(k=run.b;k>=run.a;k--) at(S[k],1); g.closePath();
   }
   function paint(run){
-    var S=run.s, t=tex[run.e][run.front?0:1], k, big=0; for(k=run.a;k<=run.b;k++) big=Math.max(big,S[k].b[1]-S[k].t[1]);
+    var S=run.s, t=run.front?front(run.e):tex[run.e][1], k, big=0; for(k=run.a;k<=run.b;k++) big=Math.max(big,S[k].b[1]-S[k].t[1]);
     var im=t[big*dpr>TH*.55?0:1], w=im.width, h=im.height;
     g.save(); g.setTransform(dpr,0,0,dpr,0,0); outline(run); g.clip();
     // the picture goes on in upright slices, a touch too big, and the outline trims them
@@ -146,7 +179,7 @@ z=Math.max(z,.3); out[0]=(x/z+1)/2*W; out[1]=(1-y/z)/2*H; out[2]=z; out[3]=f; re
       var A=S[k],B=S[k+1],u=A.u,u2=B.u; if(!run.front){ var tmp=A;A=B;B=tmp;u=1-A.u;u2=1-B.u; }
       var ux=(B.t[0]+B.b[0]-A.t[0]-A.b[0])/2,uy=(B.t[1]+B.b[1]-A.t[1]-A.b[1])/2,vx=(A.b[0]+B.b[0]-A.t[0]-B.t[0])/2,vy=(A.b[1]+B.b[1]-A.t[1]-B.t[1])/2;
       if(ux<.02) continue; var pad=1+4/vy; vx*=pad; vy*=pad;
-      var ox=(A.t[0]+A.b[0]+B.t[0]+B.b[0])/4-(ux+vx)/2, oy=(A.t[1]+A.b[1]+B.t[1]+B.b[1])/4-(uy+vy)/2, sx=u*w, sw=(u2-u)*w, over=sw*1.6/(ux*dpr), have=Math.min(sw+over,w-sx);
+      var ox=(A.t[0]+A.b[0]+B.t[0]+B.b[0])/4-(ux+vx)/2, oy=(A.t[1]+A.b[1]+B.t[1]+B.b[1])/4-(uy+vy)/2, sx=u*w, sw=(u2-u)*w, over=sw*3.5/(ux*dpr), have=Math.min(sw+over,w-sx);
       g.setTransform(ux/sw*dpr,uy/sw*dpr,vx/h*dpr,vy/h*dpr,ox*dpr,oy*dpr); g.drawImage(im,sx,0,have,h,0,0,sw+over,h);
     }
     // light and distance: one soft shade over the whole piece, so no seams show
@@ -217,21 +250,21 @@ z=Math.max(z,.3); out[0]=(x/z+1)/2*W; out[1]=(1-y/z)/2*H; out[2]=z; out[3]=f; re
   function progress(){ return Math.min(1,Math.max(0,scrollY/Math.max(1,edits.offsetTop))); }
   var wait=0, last=0, slow=0, born=0, lastP=-1, onscreen=true;
   function frame(t){
-    requestAnimationFrame(frame); now=t; var dt=t-last; last=t; if(!W||!onscreen) return;
+    requestAnimationFrame(frame); now=t; var dt=t-last; last=t; if(!W) return; if(!onscreen){ clip.forEach(function(c){c.v.pause()}); return; }
     var p=progress(), quiet=still.matches;
-    if(!born){ born=t; wait=t+3600; if(!quiet&&p<.1){ pos=-1.6; go(0,1900); } }
+    if(!born){ born=t; wait=t+(lean?3600:6400); if(!quiet&&p<.1){ pos=-1.6; go(0,1900); } }
     if(glide){ var x=Math.min(1,(t-glide.t)/glide.ms); pos=mix(glide.a,glide.b,ease(x)); if(x===1){pos=glide.b;glide=null} dirty=true; }
-    else if(!quiet&&!drag&&p<.15&&t>wait&&!over&&document.activeElement!==heroPlay){ go(Math.round(pos)+1,1500); wait=t+4300; }
+    else if(!quiet&&!drag&&p<.15&&t>wait&&!over&&document.activeElement!==heroPlay){ go(Math.round(pos)+1,1500); wait=t+(lean?4300:6000); }
     if(over||p>=.15) wait=Math.max(wait,t+1500);
-    if(!quiet&&p<1) dirty=true;
+    roll(t); if(!quiet&&p<1) dirty=true;
     stage.parentNode.classList.toggle('moving',!!glide||!!drag&&drag.moved||p<.985);
     if(!dirty&&p===lastP&&p<1) return; if(!dirty&&p===1&&lastP===1&&cv.getBoundingClientRect().top===view.top) return;
     look.x+=(look.tx-look.x)*.05; look.y+=(look.ty-look.y)*.05;
     view.t=t/1000; view.live=quiet?0:1; view.yaw=quiet?0:Math.sin(t*.00042)*.045+look.x*.07; view.cr=.996; view.sr=.09; var pt_=-.185+(quiet?0:look.y*.035); view.cp=Math.cos(pt_); view.sp=Math.sin(pt_);
     view.top=cv.getBoundingClientRect().top; view.hy=home.getBoundingClientRect().top-view.top; view.ey=edits.getBoundingClientRect().top-view.top;
     dirty=false; lastP=p; draw(p);
-    // a slow machine gets a softer picture before it gets a jerky one
-    if(dt>0&&dt<400){ slow=slow*.95+dt*.05; if(t-born>2500&&slow>26&&quality>.7){ quality=Math.max(.7,quality*.8); slow=16; size(); } }
+    // a slow machine goes back to the stills first, then gets a softer picture, before it gets a jerky one
+    if(dt>0&&dt<400){ slow=slow*.95+dt*.05; if(t-born>2500&&slow>26&&(quality>.7||!lean&&clip.length)){ slow=16; if(!lean&&clip.length) lean=dirty=true; else { quality=Math.max(.7,quality*.8); size(); } } }
   }
   new IntersectionObserver(function(e){ onscreen=e[0].isIntersecting; }).observe($('.reel'));
   root.classList.add('on3d');

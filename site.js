@@ -287,10 +287,30 @@ function where(){
 }
 addEventListener('scroll',where,{passive:true}); where();
 
+/* ---------- a soft red glow along a line, drawn once as a picture ---------- */
+// CSS blur isn't safe here: Safari on iPhone repaints only part of it when something moves over it.
+// soft is a list of [strength, softness in px]. The strokes add up to the same falloff a blur gives.
+function glowLine(cv,w,h,soft,line){
+  var k=1/4, g=cv.getContext('2d'), step=3/255, top=0, a;
+  cv.width=Math.ceil(w*k); cv.height=Math.ceil(h*k); cv.style.width=cv.width/k+'px'; cv.style.height=cv.height/k+'px';
+  function at(r){ return soft.reduce(function(t,s){return t+s[0]*Math.exp(-r*r/(2*s[1]*s[1]))},0); }
+  top=Math.min(.8,at(0)); g.setTransform(k,0,0,k,0,0); g.globalCompositeOperation='lighter';
+  g.lineCap=g.lineJoin='round'; g.strokeStyle='rgba(0,0,0,'+step+')';
+  for(a=step/2;a<top;a+=step){ var lo=0,hi=600,i,r; for(i=0;i<18;i++){ r=(lo+hi)/2; if(at(r)>a) lo=r; else hi=r; } g.lineWidth=Math.max(1,2*lo); g.stroke(line); }
+  g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation='source-in'; g.fillStyle='#ff122c'; g.fillRect(0,0,cv.width,cv.height); // colour last, so faint red stays red
+}
+
 /* ---------- the views line: move along it to read a day ---------- */
 (function(){
   var c=$('#chart'), dot=$('.dot'), read=$('#read'), said=read.textContent, sum=[], s=0;
   DAILY.forEach(function(v){sum.push(s+=v)});
+  var cv=c.querySelector('canvas');
+  function light(){ // the glow reaches the edges of the screen and no further
+    var w=c.clientWidth, h=c.clientHeight, x=c.offsetLeft, t=Math.min(1,h/300), y=Math.ceil(200*t), p=new Path2D(); if(!w) return;
+    p.moveTo(x,y+h); sum.forEach(function(v,i){ p.lineTo(x+i/(sum.length-1)*w,y+(1-v/s)*h); });
+    cv.style.left=-x+'px'; cv.style.top=-y+'px'; glowLine(cv,w+2*x,h+2*y,[[.26,66*t],[.34,17*t]],p);
+  }
+  new ResizeObserver(light).observe(c);
   new IntersectionObserver(function(e,o){ if(e[0].isIntersecting){c.classList.add('in');o.disconnect()} },{threshold:.35}).observe(c);
   c.addEventListener('pointermove',function(e){ var b=c.getBoundingClientRect(), i=Math.round(Math.min(1,Math.max(0,(e.clientX-b.left)/b.width))*(sum.length-1));
     dot.style.left=i/(sum.length-1)*100+'%'; dot.style.top=(1-sum[i]/s)*100+'%';
@@ -305,7 +325,8 @@ addEventListener('scroll',where,{passive:true}); where();
     var S=sec.getBoundingClientRect(), r=b.getBoundingClientRect(), y=r.top-S.top+r.height/2, x=r.left-S.left, d;
     if(S.width>1000) d='M-40 '+(y+196)+'C'+x*.56+' '+(y+196)+' '+x*.4+' '+y+' '+(x+4)+' '+y;
     else { var h=$('#hh').getBoundingClientRect(), t=h.bottom-S.top+26, X=S.width-44; d='M-40 '+t+'C'+X*.7+' '+t+' '+X+' '+(t-10)+' '+X+' '+(t+120)+'L'+X+' '+(y-r.height/2+6); }
-    w.innerHTML=[[220,.13,90],[110,.16,50],[40,.4,22],[14,.8,6]].map(function(k){return '<path d="'+d+'" stroke-width="'+k[0]+'" style="opacity:'+k[1]+';filter:blur('+k[2]+'px)"/>'}).join('')+'<path d="'+d+'" stroke-width="6" style="stroke:#ff6f7e"/>';
+    w.innerHTML='<path d="'+d+'"/>';
+    glowLine($('#wireglow'),S.width,S.height,[[.1,100],[.12,56],[.25,24],[.5,8]],new Path2D(d));
   }
   new ResizeObserver(run).observe(sec); if(document.fonts) document.fonts.ready.then(run); run();
 })();

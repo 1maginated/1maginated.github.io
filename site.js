@@ -307,7 +307,9 @@ function glowLine(cv,w,h,soft,line){
   var cv=c.querySelector('canvas');
   function light(){ // the glow reaches the edges of the screen and no further
     var w=c.clientWidth, h=c.clientHeight, x=c.offsetLeft, t=Math.min(1,h/300), y=Math.ceil(200*t), p=new Path2D(); if(!w) return;
-    p.moveTo(x,y+h); sum.forEach(function(v,i){ p.lineTo(x+i/(sum.length-1)*w,y+(1-v/s)*h); });
+    p.moveTo(x,y+h);
+    // every sixth day is enough. Safari draws a long line in pieces of 126 points, and the glow doubled where two pieces met
+    sum.forEach(function(v,i){ if(i%6===0||i===sum.length-1) p.lineTo(x+i/(sum.length-1)*w,y+(1-v/s)*h); });
     cv.style.left=-x+'px'; cv.style.top=-y+'px'; glowLine(cv,w+2*x,h+2*y,[[.26,66*t],[.34,17*t]],p);
   }
   new ResizeObserver(light).observe(c);
